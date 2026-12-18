@@ -380,9 +380,9 @@
     <div class="audio-meta">
       <img src="./HDDB.webp" alt="HDDB Cover" />
       <div>
-        <strong id="trackLabel">မခေါ်ချင်လည်းနေပါ (Master .WAV)</strong>
+        <strong id="trackLabel">မခေါ်ချင်လည်းနေပါ (.MP3)</strong>
         <div id="audioStatus" style="color:var(--muted); font-size:12px;">
-          If local .wav is blocked by browser, convert to .mp3 or pick file below.
+          Ready to play from repo root.
         </div>
       </div>
     </div>
@@ -411,8 +411,27 @@
     const trackLabel = document.getElementById("trackLabel");
     const wavPicker = document.getElementById("wavPicker");
 
-    const wavFileName = "Ma Khaw Chin Lal Nay Par [Master]- မခေါ်ချင်လည်းနေပါ - ထွန်းအိန္ဒြာဗို , ဆိုတာ .mp3";
-    audio.src = "./" + encodeURIComponent(wavFileName);
+    const audioCandidates = [
+      "./sample-music.mp3",
+      "./" + encodeURIComponent("Ma Khaw Chin Lal Nay Par [Master]- မခေါ်ချင်လည်းနေပါ - ထွန်းအိန္ဒြာဗို , ဆိုတာ .mp3")
+    ];
+    let candidateIdx = 0;
+
+    function loadCandidate(idx) {
+      if (idx >= audioCandidates.length) {
+        statusEl.textContent = "MP3 not found — upload sample-music.mp3 to repo root or pick a local file.";
+        return;
+      }
+      audio.src = audioCandidates[idx];
+      audio.load();
+    }
+
+    audio.addEventListener("error", () => {
+      candidateIdx += 1;
+      loadCandidate(candidateIdx);
+    });
+
+    loadCandidate(0);
 
     playBtn.addEventListener("click", () => {
       if (!audio.src) return;
@@ -421,7 +440,7 @@
           playBtn.textContent = "❚❚ Pause";
           statusEl.textContent = "Playing audio...";
         }).catch(() => {
-          statusEl.textContent = "Browser blocked .wav — click 'Pick .WAV / .MP3' or convert to .mp3.";
+          statusEl.textContent = "Could not play MP3 — check file name in repo or pick a file.";
         });
       } else {
         audio.pause();
