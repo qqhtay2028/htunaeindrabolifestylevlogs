@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>htunaeindrabolifestylevlogs</title>
+  <style>
+    :root {
+      --bg-top: #151314;
+      --bg-mid: #231d1f;
+      --bg-bot: #0e0c0d;
+      --gold: #e6b85c;
+      --crimson: #8f1d2c;
+      --ivory: #f6f1e7;
+      --ink: #141213;
+      --muted: rgba(246, 241, 231, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 52% 35%, rgba(143, 29, 44, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 82% 20%, rgba(230, 184, 92, 0.14) 0%, transparent 42%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: var(--ivory);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      border-bottom: 1px solid rgba(246, 241, 231, 0.08);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(18, 16, 17, 0.78);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ivory);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .nav { display: flex; gap: 24px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover { color: var(--gold); }
+    .sub-btn {
+      text-decoration: none;
+      color: var(--ink);
+      background: linear-gradient(135deg, #f5d489, var(--gold));
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Stage */
+    .stage {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 32px 40px 44px;
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr 0.98fr;
+      gap: 28px;
+      align-items: center;
+      min-height: calc(100vh - 76px);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .title {
+      font-size: clamp(44px, 5.4vw, 76px);
+      line-height: 0.96;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .title em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--gold);
+    }
+    .bio-copy, .bio-mm {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.78;
+      max-width: 390px;
+    }
+    .bio-mm { color: rgba(246, 241, 231, 0.88); font-size: 13px; }
+    .bio-toggle {
+      margin-top: 14px;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(230, 184, 92, 0.45);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Frameless Cutout Portrait with Soft Bottom Blur/Fade */
+    .portrait-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .portrait-aura {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(230, 184, 92, 0.18) 0%, rgba(143, 29, 44, 0.12) 50%, transparent 74%);
+      filter: blur(26px);
+      pointer-events: none;
+    }
+    .portrait-cutout {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      -webkit-mask-image:
+        linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.65) 82%, transparent 100%),
+        radial-gradient(ellipse 88% 92% at 50% 45%, #000 68%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.65) 82%, transparent 100%),
+        radial-gradient(ellipse 88% 92% at 50% 45%, #000 68%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .portrait-cutout img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      mix-blend-mode: lighten;
+      filter: contrast(1.08) saturate(1.08) brightness(1.03);
+    }
+    .portrait-bottom-blur {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 30%;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(to top, var(--bg-bot) 15%, rgba(20, 17, 18, 0.55) 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 100%);
+      mask-image: linear-gradient(to top, #000 45%, transparent 100%);
+    }
+    .cta-primary {
+      position: relative;
+      z-index: 3;
+      margin-top: -18px;
+      text-decoration: none;
+      color: var(--ink);
+      background: linear-gradient(135deg, #f5d489, var(--gold));
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Right Reference Cards */
+    .rail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .tile {
+      text-decoration: none;
+      padding: 20px;
+      border-radius: 18px;
+      min-height: 146px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(246, 241, 231, 0.12);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .tile:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .tile-gold { background: linear-gradient(160deg, rgba(230, 184, 92, 0.24), rgba(230, 184, 92, 0.06)); color: var(--ivory); }
+    .tile-crimson { background: linear-gradient(160deg, rgba(143, 29, 44, 0.55), rgba(24, 20, 22, 0.85)); color: var(--ivory); }
+    .tile-dark { background: rgba(255, 255, 255, 0.04); color: var(--ivory); }
+    .tile-code { font-size: 10px; letter-spacing: 0.2em; color: var(--gold); font-weight: 700; }
+    .tile-name { font-size: 18px; font-weight: 700; line-height: 1.15; }
+    .tile-meta { font-size: 12px; color: var(--muted); }
+
+    .social-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+    }
+    .social-row span { font-size: 11px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+    .icons { display: flex; gap: 10px; }
+    .icons a {
+      width: 38px; height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 184, 92, 0.35);
+      color: var(--ivory);
+      text-decoration: none;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .icons a:hover { background: var(--gold); color: var(--ink); }
+
+    /* Audio Bar */
+    .audio-bar {
+      max-width: 1340px;
+      margin: 0 auto 48px;
+      padding: 18px 26px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(230, 184, 92, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .audio-meta { display: flex; align-items: center; gap: 14px; }
+    .audio-meta img {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid rgba(230, 184, 92, 0.35);
+    }
+    .audio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid rgba(230, 184, 92, 0.45);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1040px) {
+      .stage { grid-template-columns: 1fr; text-align: center; }
+      .bio-copy, .bio-mm { margin-left: auto; margin-right: auto; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-mark">HB</span>
+      <span>Htun Aeindra Bo</span>
+    </a>
+    <nav class="nav">
+      <a href="https://youtube.com/@htunaeindraboofficialchannel?si=M0Xuh-EwaP-79lcs" target="_blank" rel="noopener">Music</a>
+      <a href="https://youtube.com/@htunaeindrabovlogs?si=PNOwo7rCCIU02iGL" target="_blank" rel="noopener">Vlogs</a>
+      <a href="https://www.tiktok.com/@htunaeindrabovlogs?_r=1&_t=ZS-9CKioifPTSm" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/share/1KJYCqBMxS/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/htunaeindrabo?cnvx=aTk3MzczNzJ6NGU3" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <a class="sub-btn" href="https://youtube.com/@htunaeindraboofficialchannel?si=M0Xuh-EwaP-79lcs" target="_blank" rel="noopener">
+      Official Channel
+    </a>
+  </header>
+
+  <main class="stage" id="top">
+    <section>
+      <div class="eyebrow">htunaeindrabolifestylevlogs</div>
+      <h1 class="title">Grace.<br />Voice.<br /><em>Legacy.</em></h1>
+      <p class="bio-copy" id="bioEn">
+        Born Mi Mi Khine in Mogok (LLB graduate), Htun Eaindra Bo has shaped Burmese cinema and music since her 1991 debut <em>Kyeza Hnalontha</em>—earning three Academy Awards across 100+ films, alongside six City FM Music Awards following her 1994 album <em>Min A Twet Pal</em>.
+      </p>
+      <p class="bio-mm" id="bioMm" style="display:none;">
+        မိုးကုတ်ဖွား ဥပဒေဘွဲ့ရ အနုပညာရှင် ထွန်းအိန္ဒြာဗိုသည် ၁၉၉၁ ခုနှစ် <em>ကြေးစားနှလုံးသား</em> မှစ၍ ရုပ်ရှင်ကားပေါင်း ၁၀၀ ကျော်နှင့် အကယ်ဒမီ (၃) ဆု ရရှိခဲ့ပြီး ၁၉၉၄ ခုနှစ်တွင် <em>မင်းအတွက်ပဲ</em> အယ်လ်ဘမ်ပထမဆုံးထွက်ခဲ့ကာ City FM ဂီတဆု (၆) ဆုကိုလည်း ဆွတ်ခူးခဲ့ပါသည်။
+      </p>
+      <button type="button" class="bio-toggle" id="langBtn">မြန်မာလို ဖတ်ရန်</button>
+    </section>
+
+    <section class="portrait-wrap">
+      <div class="portrait-aura"></div>
+      <div class="portrait-cutout">
+        <img src="./HDDB.webp" alt="Htun Eaindra Bo" />
+        <div class="portrait-bottom-blur"></div>
+      </div>
+      <a class="cta-primary" href="https://youtube.com/@htunaeindrabovlogs?si=PNOwo7rCCIU02iGL" target="_blank" rel="noopener">
+        Watch Latest Vlogs
+      </a>
+    </section>
+
+    <aside class="rail">
+      <a class="tile tile-gold" href="https://youtube.com/@htunaeindraboofficialchannel?si=M0Xuh-EwaP-79lcs" target="_blank" rel="noopener">
+        <span class="tile-code">01 / MUSIC</span>
+        <span class="tile-name">Official Audio</span>
+        <span class="tile-meta">6x City FM honor legacy ↗</span>
+      </a>
+
+      <a class="tile tile-crimson" href="https://youtube.com/@htunaeindrabovlogs?si=PNOwo7rCCIU02iGL" target="_blank" rel="noopener">
+        <span class="tile-code">02 / VLOGS</span>
+        <span class="tile-name">Lifestyle Diaries</span>
+        <span class="tile-meta">Backstage &amp; moments ↗</span>
+      </a>
+
+      <a class="tile tile-dark" href="https://www.tiktok.com/@htunaeindrabovlogs?_r=1&_t=ZS-9CKioifPTSm" target="_blank" rel="noopener">
+        <span class="tile-code">03 / TIKTOK</span>
+        <span class="tile-name">Short Clips</span>
+        <span class="tile-meta">Stage &amp; daily reels ↗</span>
+      </a>
+
+      <a class="tile tile-dark" href="https://www.instagram.com/htunaeindrabo?cnvx=aTk3MzczNzJ6NGU3" target="_blank" rel="noopener">
+        <span class="tile-code">04 / INSTAGRAM</span>
+        <span class="tile-name">Visual Notes</span>
+        <span class="tile-meta">Editorial portraits ↗</span>
+      </a>
+
+      <div class="social-row">
+        <span>Connect</span>
+        <div class="icons">
+          <a href="https://youtube.com/@htunaeindraboofficialchannel?si=M0Xuh-EwaP-79lcs" target="_blank" rel="noopener">YT</a>
+          <a href="https://www.facebook.com/share/1KJYCqBMxS/?mibextid=wwXIfr" target="_blank" rel="noopener">FB</a>
+          <a href="https://www.tiktok.com/@htunaeindrabovlogs?_r=1&_t=ZS-9CKioifPTSm" target="_blank" rel="noopener">TT</a>
+          <a href="https://www.instagram.com/htunaeindrabo?cnvx=aTk3MzczNzJ6NGU3" target="_blank" rel="noopener">IG</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="audio-bar">
+    <div class="audio-meta">
+      <img src="./HDDB.webp" alt="HDDB Cover" />
+      <div>
+        <strong id="trackLabel">မခေါ်ချင်လည်းနေပါ (Master .WAV)</strong>
+        <div id="audioStatus" style="color:var(--muted); font-size:12px;">
+          If local .wav is blocked by browser, convert to .mp3 or pick file below.
+        </div>
+      </div>
+    </div>
+    <div class="audio-actions">
+      <button type="button" class="btn-gold" id="playBtn">▶ Play</button>
+      <label class="btn-ghost" for="wavPicker">Pick .WAV / .MP3</label>
+      <input id="wavPicker" type="file" accept="audio/*" style="display:none;" />
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+
+  <script>
+    const langBtn = document.getElementById("langBtn");
+    const bioEn = document.getElementById("bioEn");
+    const bioMm = document.getElementById("bioMm");
+    langBtn.addEventListener("click", () => {
+      const showingMm = bioMm.style.display !== "none";
+      bioMm.style.display = showingMm ? "none" : "block";
+      bioEn.style.display = showingMm ? "block" : "none";
+      langBtn.textContent = showingMm ? "မြန်မာလို ဖတ်ရန်" : "Read in English";
+    });
+
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const statusEl = document.getElementById("audioStatus");
+    const trackLabel = document.getElementById("trackLabel");
+    const wavPicker = document.getElementById("wavPicker");
+
+    const wavFileName = "Ma Khaw Chin Lal Nay Par [Master]- မခေါ်ချင်လည်းနေပါ - ထွန်းအိန္ဒြာဗို , ဆိုတာ .wav";
+    audio.src = "./" + encodeURIComponent(wavFileName);
+
+    playBtn.addEventListener("click", () => {
+      if (!audio.src) return;
+      if (audio.paused) {
+        audio.play().then(() => {
+          playBtn.textContent = "❚❚ Pause";
+          statusEl.textContent = "Playing audio...";
+        }).catch(() => {
+          statusEl.textContent = "Browser blocked .wav — click 'Pick .WAV / .MP3' or convert to .mp3.";
+        });
+      } else {
+        audio.pause();
+        playBtn.textContent = "▶ Play";
+        statusEl.textContent = "Paused.";
+      }
+    });
+
+    wavPicker.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      audio.src = URL.createObjectURL(file);
+      trackLabel.textContent = file.name;
+      audio.play().then(() => {
+        playBtn.textContent = "❚❚ Pause";
+        statusEl.textContent = "Playing selected local file.";
+      }).catch(() => {
+        statusEl.textContent = "Unsupported audio codec in this browser.";
+      });
+    });
+  </script>
+</body>
+</html>
