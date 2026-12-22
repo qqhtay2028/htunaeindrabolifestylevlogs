@@ -317,6 +317,8 @@
       aspect-ratio: 1 / 1;
       overflow: hidden;
       background: #1b1718;
+      display: grid;
+      place-items: center;
     }
     .album-cover-wrap img {
       width: 100%;
@@ -326,6 +328,27 @@
     }
     .album-card:hover .album-cover-wrap img {
       transform: scale(1.05);
+    }
+    .album-cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(143, 29, 44, 0.55), rgba(20, 17, 18, 0.95));
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 18px;
+      gap: 6px;
+    }
+    .album-cover-placeholder span {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--ivory);
+      opacity: 0.8;
     }
     .album-year-badge {
       position: absolute;
@@ -339,6 +362,20 @@
       letter-spacing: 0.12em;
       padding: 4px 10px;
       border-radius: 999px;
+      z-index: 2;
+    }
+    .album-yt-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(204, 0, 0, 0.9);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      z-index: 2;
     }
     .album-info {
       padding: 16px;
@@ -424,6 +461,8 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid transparent;
       cursor: pointer;
+      text-decoration: none;
+      color: inherit;
       transition: background 0.18s ease, border-color 0.18s ease;
     }
     .track-row:hover {
@@ -443,7 +482,7 @@
       text-align: center;
     }
     .track-name { font-size: 14px; font-weight: 600; color: var(--ivory); }
-    .track-play-hint { font-size: 12px; color: var(--muted); }
+    .track-play-hint { font-size: 12px; color: var(--muted); white-space: nowrap; }
 
     /* Sticky Bottom Audio Bar */
     .audio-bar {
@@ -668,7 +707,7 @@
       langBtn.textContent = showingMm ? "မြန်မာလို ဖတ်ရန်" : "Read in English";
     });
 
-    // Album Data
+    // Album Data (1994 - 2004)
     const albums = [
       {
         year: 1994,
@@ -711,6 +750,174 @@
           { title: "မထူးဆန်းဘူး", file: "12.မထူးဆန်းဘူး.mp3" },
           { title: "ကိုယ်ငိုနေတာသိလား", file: "13.ကိုယ်ငိုနေတာသိလား.mp3" }
         ]
+      },
+      {
+        year: 1997,
+        title: "အိပ်မက်ညများ",
+        cover: "./EaintMatNyaMyar.jpg",
+        tracks: [
+          { title: "မယုံနိုင်ဘူး", file: "01.မယုံနိုင်ဘူး.mp3" },
+          { title: "ဂစ်တာကြိုးလေး", file: "02.ဂစ်တာကြိုးလေး.mp3" },
+          { title: "အိပ်မက်ညများ", file: "03.အိပ်မက်ညများ.mp3" },
+          { title: "ဒါဟာအချစ်လား", file: "04.ဒါဟာအချစ်လား.mp3" },
+          { title: "တကယ်ဆို", file: "05.တကယ်ဆို.mp3" },
+          { title: "ပြေး..အချစ်ရေ..ပြေး", file: "06.ပြေး..အချစ်ရေ..ပြေး.mp3" },
+          { title: "နည်းနည်းလောက်", file: "07.နည်းနည်းလောက်.mp3" },
+          { title: "ချစ်သူ", file: "08.ချစ်သူ.mp3" },
+          { title: "အနာဂတ်နေ့ရက်", file: "09.အနာဂတ်နေ့ရက်.mp3" },
+          { title: "မျှော်လင့်ချက်ကင်းမဲ့စွာ", file: "10.မျှော်လင့်ချက်ကင်းမဲ့စွာ.mp3" },
+          { title: "တို့အချစ်တွေယူ", file: "11.တို့အချစ်တွေယူ.mp3" },
+          { title: "ဆုံးဖြတ်ချက်ရဲ့အမှားများ", file: "12.ဆုံးဖြတ်ချက်ရဲ့အမှားများ.mp3" }
+        ]
+      },
+      {
+        year: 1998,
+        title: "ဆိုရင်",
+        cover: "./SoYin.jpg",
+        tracks: [
+          { title: "နေထိုင်မှုနည်းသစ်", file: "01.နေထိုင်မှုနည်းသစ်.mp3" },
+          { title: "...ဆိုရင်", file: "02....ဆိုရင်.mp3" },
+          { title: "ရူးတော့မှာပဲ", file: "03.ရူးတော့မှာပဲ.mp3" },
+          { title: "တယ်လီပသီ", file: "04.တယ်လီပသီ.mp3" },
+          { title: "စိမ်း", file: "05.စိမ်း.mp3" },
+          { title: "သံယောဇဉ်မေမေ", file: "06.သံယောဇဉ်မေမေ.mp3" },
+          { title: "နံနက်ခင်းတေး", file: "07.နံနက်ခင်းတေး.mp3" },
+          { title: "အချစ်နေ့များ", file: "08.အချစ်နေ့များ.mp3" },
+          { title: "စိတ်ကူးအချစ်မီး", file: "09.စိတ်ကူးအချစ်မီး.mp3" },
+          { title: "မင်းမေ့သွားမှာစိုး", file: "10.မင်းမေ့သွားမှာစိုး.mp3" },
+          { title: "ဘယ်လိုချစ်မှာလဲ", file: "11.ဘယ်လိုချစ်မှာလဲ.mp3" },
+          { title: "မငိုတော့ဘူး", file: "12.မငိုတော့ဘူး.mp3" }
+        ]
+      },
+      {
+        year: 1998,
+        title: "ရည်းစားဦး",
+        cover: "./YeeZarOo.jpg",
+        tracks: [
+          { title: "ပြန်ဆုံနိုင်ပါ့မလား", file: "01.ပြန်ဆုံနိုင်ပါ့မလား.mp3" },
+          { title: "ဟလို...ဒါလင်", file: "02.ဟလို...ဒါလင်.mp3" },
+          { title: "အာရုံခံနှလုံးသား", file: "03.အာရုံခံနှလုံးသား.mp3" },
+          { title: "မျက်ရည်မရှိ", file: "04.မျက်ရည်မရှိ.mp3" },
+          { title: "တမ်းတဖော်", file: "05.တမ်းတဖော်.mp3" },
+          { title: "ယူ", file: "06.ယူ.mp3" },
+          { title: "မင်းမရှိတော့ (နီးစက်)", file: "07.မင်းမရှိတော့ (နီးစက်).mp3" },
+          { title: "ချစ်ခြင်းကိုမခွဲပါနဲ့", file: "08.ချစ်ခြင်းကိုမခွဲပါနဲ့.mp3" },
+          { title: "နိုး...ဒါလင်", file: "09.နိုး...ဒါလင်.mp3" },
+          { title: "မိုး", file: "10.မိုး.mp3" },
+          { title: "ရည်းစားဦး", file: "11.ရည်းစားဦး.mp3" },
+          { title: "မာနလေးချိုးမလိုတဲ့", file: "12.မာနလေးချိုးမလိုတဲ့.mp3" }
+        ]
+      },
+      {
+        year: 1999,
+        title: "ဆန္ဒရှိတဲ့အဟောင်းများ",
+        cover: "./SanDaShiDateHaungMyar.jpg",
+        tracks: [
+          { title: "ကိုယ့်ချစ်သူ မင်းမဟုတ်ဘူး", file: "01.ကိုယ့်ချစ်သူ မင်းမဟုတ်ဘူး.mp3" },
+          { title: "ချစ်သူရဲ့ သီချင်း", file: "02.ချစ်သူရဲ့ သီချင်း.mp3" },
+          { title: "မချစ်ရင် မနေနိုင်တာကလွဲလို့", file: "03.မချစ်ရင် မနေနိုင်တာကလွဲလို့.mp3" },
+          { title: "နားလည်သင့်ပြီ", file: "04.နားလည်သင့်ပြီ.mp3" },
+          { title: "ကိုယ်တို့ဝေးနေ မိုင်ပေါင်းကုဋေ", file: "05.ကိုယ်တို့ဝေးနေ မိုင်ပေါင်းကုဋေ.mp3" },
+          { title: "ရှားရှားပါးပါး", file: "06.ရှားရှားပါးပါး.mp3" },
+          { title: "ရူးတော့မှာပဲ", file: "07.ရူးတော့မှာပဲ.mp3" },
+          { title: "ဒါဟာ အချစ်လား", file: "08.ဒါဟာ အချစ်လား.mp3" },
+          { title: "ချစ်ခြင်းကို မခွဲပါနဲ့", file: "09.ချစ်ခြင်းကို မခွဲပါနဲ့.mp3" },
+          { title: "မိုးကလေးဖွဲတုန်း", file: "10.မိုးကလေးဖွဲတုန်း.mp3" },
+          { title: "တံခါးလေး စေ့ရုံပဲလား", file: "11.တံခါးလေး စေ့ရုံပဲလား.mp3" },
+          { title: "တကယ်ဆို", file: "12.တကယ်ဆို.mp3" },
+          { title: "မင်းမေ့မှာစိုး", file: "13.မင်းမေ့မှာစိုး.mp3" },
+          { title: "ကိုယ်ငိုနေတာ သိလား", file: "14.ကိုယ်ငိုနေတာ သိလား.mp3" }
+        ]
+      },
+      {
+        year: 1999,
+        title: "၁၉၉၉",
+        cover: "./1999.jpg",
+        tracks: [
+          { title: "ရင်နာတယ်", file: "01.ရင်နာတယ်.mp3" },
+          { title: "ငါ့ကိုမမေ့ပါနဲ့", file: "02.ငါ့ကိုမမေ့ပါနဲ့.mp3" },
+          { title: "လာမယ့်နှစ်မှာရည်းစားထားမယ်", file: "03.လာမယ့်နှစ်မှာရည်းစားထားမယ်.mp3" },
+          { title: "မရဲမောင်လေး", file: "04.မရဲမောင်လေး.mp3" },
+          { title: "ကိုကိုရေချစ်မိပြီ", file: "05.ကိုကိုရေချစ်မိပြီ.mp3" },
+          { title: "သွားမယ်ဟောလိဝုဒ်", file: "06.သွားမယ်ဟောလိဝုဒ်.mp3" },
+          { title: "သေခန်းပြတ်ပဲသူငယ်ချင်း", file: "07.သေခန်းပြတ်ပဲသူငယ်ချင်း.mp3" },
+          { title: "လူကြမ်းမင်းသား", file: "08.လူကြမ်းမင်းသား.mp3" },
+          { title: "1999", file: "09.1999.mp3" },
+          { title: "ဓါတ်ပြားဟောင်းတစ်ချပ်", file: "10.ဓါတ်ပြားဟောင်းတစ်ချပ်.mp3" },
+          { title: "စည်းကမ်းကသိပ်များ", file: "11.စည်းကမ်းကသိပ်များ.mp3" },
+          { title: "ဒီလိုဒီလိုလှလို့ချစ်တာ", file: "12.ဒီလိုဒီလိုလှလို့ချစ်တာ.mp3" },
+          { title: "ကိုကိုရေချစ်မိပြီ (Bonus)", file: "13.ကိုကိုရေချစ်မိပြီ (Bonus).mp3" },
+          { title: "မောင်မောင်မငိုဘူးရင့်ကျက်ပြီ", file: "14.မောင်မောင်မငိုဘူးရင့်ကျက်ပြီ.mp3" },
+          { title: "ကမ္ဘာနဲ့ငြိမ်းချမ်းရေး", file: "15.ကမ္ဘာနဲ့ငြိမ်းချမ်းရေး.mp3" }
+        ]
+      },
+      {
+        year: 2000,
+        title: "နေရာလေးတစ်ခု",
+        cover: "./nayyarlaytaku.jpg",
+        tracks: [
+          { title: "မျက်နှာကိုဖတ်ကြည့်ပါ", file: "01.မျက်နှာကိုဖတ်ကြည့်ပါ.mp3" },
+          { title: "နေရာလေးတစ်ခု", file: "02.နေရာလေးတစ်ခု.mp3" },
+          { title: "လက်ရှိ", file: "03.လက်ရှိ.mp3" },
+          { title: "ဆိုင်သူမသိတဲ့အချစ်", file: "04.ဆိုင်သူမသိတဲ့အချစ်.mp3" },
+          { title: "ချစ်သောနေ့", file: "05.ချစ်သောနေ့.mp3" },
+          { title: "မတွေ့ခဲ့ကြရင်", file: "06.မတွေ့ခဲ့ကြရင်.mp3" },
+          { title: "ရုန်းထွက်ခွင့်", file: "07.ရုန်းထွက်ခွင့်.mp3" },
+          { title: "တစ်ရာခိုင်နှုန်းအလို", file: "08.တစ်ရာခိုင်နှုန်းအလို.mp3" },
+          { title: "မြတ်နိုးခြင်းရဲ့အပြစ်", file: "09.မြတ်နိုးခြင်းရဲ့အပြစ်.mp3" },
+          { title: "သူ့အပြုံးနောက်ကွယ်", file: "10.သူ့အပြုံးနောက်ကွယ်.mp3" },
+          { title: "ကိုယ်ရက်စက်တတ်တယ်", file: "11.ကိုယ်ရက်စက်တတ်တယ်.mp3" },
+          { title: "ဝေးသွားမှ", file: "12.ဝေးသွားမှ.mp3" }
+        ]
+      },
+      {
+        year: 2001,
+        title: "နှစ်ယောက်မရှိဘူး",
+        cover: "./2youtmashibu.jpg",
+        tracks: [
+          { title: "နှစ်ယောက်မရှိဘူး", file: "01.နှစ်ယောက်မရှိဘူး.mp3" },
+          { title: "အိပ်မက်ရဲ့အသက်", file: "02.အိပ်မက်ရဲ့အသက်.mp3" },
+          { title: "အချစ်ဆိုသည်မှာ", file: "03.အချစ်ဆိုသည်မှာ.mp3" },
+          { title: "မိုးလင်းသွားပြီလား", file: "04.မိုးလင်းသွားပြီလား.mp3" },
+          { title: "ဝေးများဝေးရင်", file: "05.ဝေးများဝေးရင်.mp3" },
+          { title: "အချစ်နဲ့အတူ", file: "06.အချစ်နဲ့အတူ.mp3" },
+          { title: "အချစ်ကြောင့် အမြဲတမ်း အသက်တို့ အသက်ဆက်ရှင်", file: "07.အချစ်ကြောင့် အမြဲတမ်း အသက်တို့ အသက်ဆက်ရှင်.mp3" },
+          { title: "အချစ်များနဲ့ နှုတ်ဆက်မယ်", file: "08.အချစ်များနဲ့ နှုတ်ဆက်မယ်.mp3" },
+          { title: "ခမ်းနားတဲ့အတိတ်", file: "09.ခမ်းနားတဲ့အတိတ်.mp3" },
+          { title: "နှုတ်မဆက်တော့ဘူး", file: "10.နှုတ်မဆက်တော့ဘူး.mp3" },
+          { title: "ချစ်သူရေစက်", file: "11.ချစ်သူရေစက်.mp3" },
+          { title: "ခုမှချစ်တက်ပြီ", file: "12.ခုမှချစ်တက်ပြီ.mp3" }
+        ]
+      },
+      {
+        year: 2002,
+        title: "တမ်းတနေဆဲ",
+        cover: "./tantanaysal.jpg",
+        tracks: [
+          { title: "စဉ်းစားမှာပေါ့", file: "01.စဉ်းစားမှာပေါ့.mp3" },
+          { title: "နေရာအနှံ့က စောင့်သူ", file: "02.နေရာအနှံ့က စောင့်သူ.mp3" },
+          { title: "ကျွန်မချစ်သည်", file: "03.ကျွန်မချစ်သည်.mp3" },
+          { title: "ယူပါကို", file: "04.ယူပါကို.mp3" },
+          { title: "ကိုကိုရွေးပြီ", file: "05.ကိုကိုရွေးပြီ.mp3" },
+          { title: "ချစ်ဖို့ကောင်းတဲ့ မောင်", file: "06.ချစ်ဖို့ကောင်းတဲ့ မောင်.mp3" },
+          { title: "ဘီလူးခေါင်းနဲ့ မင်းသားလေး", file: "07.ဘီလူးခေါင်းနဲ့ မင်းသားလေး.mp3" },
+          { title: "ယောက်ျားလေးလိုပဲ", file: "08.ယောက်ျားလေးလိုပဲ.mp3" },
+          { title: "မငိုနဲ့မောင်မောင် - ဇော်ဝင်းထွဋ်", file: "09.မငိုနဲ့မောင်မောင် - ဇော်ဝင်းထွဋ်.mp3" },
+          { title: "ဝက်ဒီပနီ ယောက်ျား", file: "10.ဝက်ဒီပနီ ယောက်ျား.mp3" },
+          { title: "ကောင်မလေးကြိုက်တယ်ဆိုပြီး", file: "11.ကောင်မလေးကြိုက်တယ်ဆိုပြီး.mp3" },
+          { title: "တောင်ပြာတန်းက ချစ်ရက်တွေ", file: "12.တောင်ပြာတန်းက ချစ်ရက်တွေ.mp3" },
+          { title: "အားလုံးသောအချစ်တွေ နားလည်နေ", file: "13.အားလုံးသောအချစ်တွေ နားလည်နေ.mp3" }
+        ]
+      },
+      {
+        year: 2004,
+        title: "ဒိုင်ယာရီ ၁ နှင့် ၂ (Diary 1 & 2 Live Show)",
+        cover: "",
+        isYouTube: true,
+        tracks: [
+          { title: "Diary 1 Live Show (YouTube)", url: "https://www.youtube.com/watch?v=2g2uT4HWyGE" },
+          { title: "Diary 2 Live Show (YouTube)", url: "https://www.youtube.com/watch?v=3lcesh5k_7E" }
+        ]
       }
     ];
 
@@ -747,14 +954,23 @@
     albums.forEach((album, idx) => {
       const card = document.createElement("div");
       card.className = "album-card";
+      const coverHtml = album.cover
+        ? `<img src="${album.cover}" alt="${album.title}" />`
+        : `<div class="album-cover-placeholder">DIARY 1 &amp; 2<span>LIVE SHOW · YOUTUBE</span></div>`;
+      const ytBadge = album.isYouTube ? `<span class="album-yt-badge">YOUTUBE</span>` : "";
+      const metaText = album.isYouTube
+        ? `${album.tracks.length} Videos · Watch on YouTube`
+        : `${album.tracks.length} Tracks · Click to listen`;
+
       card.innerHTML = `
         <div class="album-cover-wrap">
-          <img src="${album.cover}" alt="${album.title}" />
+          ${coverHtml}
           <span class="album-year-badge">${album.year}</span>
+          ${ytBadge}
         </div>
         <div class="album-info">
           <div class="album-title">${album.title}</div>
-          <div class="album-meta">${album.tracks.length} Tracks · Click to listen</div>
+          <div class="album-meta">${metaText}</div>
         </div>
       `;
       card.addEventListener("click", () => openAlbumModal(idx));
@@ -763,36 +979,54 @@
 
     function openAlbumModal(albumIdx) {
       const album = albums[albumIdx];
-      modalCover.src = album.cover;
+      modalCover.src = album.cover || "./HDDB.webp";
       modalYear.textContent = album.year;
       modalTitle.textContent = album.title;
       trackListEl.innerHTML = "";
 
       album.tracks.forEach((track, tIdx) => {
-        const row = document.createElement("div");
-        const isCurrent = albumIdx === activeAlbumIndex && tIdx === activeTrackIndex;
-        row.className = "track-row" + (isCurrent ? " active" : "");
-        row.innerHTML = `
-          <div class="track-left">
-            <span class="track-num">${String(tIdx + 1).padStart(2, "0")}</span>
-            <span class="track-name">${track.title}</span>
-          </div>
-          <span class="track-play-hint">${isCurrent && !audio.paused ? "Playing" : "▶ Play"}</span>
-        `;
-        row.addEventListener("click", () => playTrack(albumIdx, tIdx));
-        trackListEl.appendChild(row);
+        if (track.url) {
+          const link = document.createElement("a");
+          link.className = "track-row";
+          link.href = track.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.innerHTML = `
+            <div class="track-left">
+              <span class="track-num">${String(tIdx + 1).padStart(2, "0")}</span>
+              <span class="track-name">${track.title}</span>
+            </div>
+            <span class="track-play-hint">Watch ↗</span>
+          `;
+          trackListEl.appendChild(link);
+        } else {
+          const row = document.createElement("div");
+          const isCurrent = albumIdx === activeAlbumIndex && tIdx === activeTrackIndex;
+          row.className = "track-row" + (isCurrent ? " active" : "");
+          row.innerHTML = `
+            <div class="track-left">
+              <span class="track-num">${String(tIdx + 1).padStart(2, "0")}</span>
+              <span class="track-name">${track.title}</span>
+            </div>
+            <span class="track-play-hint">${isCurrent && !audio.paused ? "Playing" : "▶ Play"}</span>
+          `;
+          row.addEventListener("click", () => playTrack(albumIdx, tIdx));
+          trackListEl.appendChild(row);
+        }
       });
 
       modal.classList.add("open");
     }
 
     function playTrack(albumIdx, trackIdx) {
-      activeAlbumIndex = albumIdx;
-      activeTrackIndex = trackIdx;
       const album = albums[albumIdx];
       const track = album.tracks[trackIdx];
+      if (!track || track.url) return;
 
-      playerCover.src = album.cover;
+      activeAlbumIndex = albumIdx;
+      activeTrackIndex = trackIdx;
+
+      playerCover.src = album.cover || "./HDDB.webp";
       trackLabel.textContent = track.title;
       statusEl.textContent = `${album.year} · ${album.title}`;
       audio.src = "./" + encodeURIComponent(track.file);
