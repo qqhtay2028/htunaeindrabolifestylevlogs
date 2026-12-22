@@ -20,6 +20,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       min-height: 100vh;
@@ -28,7 +29,7 @@
       color: var(--ivory);
       font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
-      padding-bottom: 110px;
+      padding-bottom: 112px;
     }
 
     body::before {
@@ -87,7 +88,7 @@
       font-size: 12px;
       font-weight: 800;
     }
-    .nav { display: flex; gap: 24px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+    .nav { display: flex; gap: 22px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
     .nav a { color: var(--muted); text-decoration: none; }
     .nav a:hover { color: var(--gold); }
     .sub-btn {
@@ -102,7 +103,7 @@
       text-transform: uppercase;
     }
 
-    /* Stage */
+    /* Hero Stage */
     .stage {
       max-width: 1340px;
       margin: 0 auto;
@@ -113,7 +114,6 @@
       align-items: center;
       min-height: calc(100vh - 76px);
     }
-
     .eyebrow {
       font-size: 11px;
       letter-spacing: 0.24em;
@@ -270,16 +270,18 @@
     }
     .icons a:hover { background: var(--gold); color: var(--ink); }
 
-    /* Discography / Albums Section */
-    .albums-section {
+    /* Shared Section Wrapper */
+    .content-section {
       max-width: 1340px;
-      margin: 16px auto 40px;
+      margin: 28px auto 64px;
       padding: 0 40px;
     }
     .section-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
+      gap: 16px;
       margin-bottom: 24px;
       border-bottom: 1px solid rgba(230, 184, 92, 0.18);
       padding-bottom: 14px;
@@ -294,6 +296,143 @@
       font-size: 13px;
       margin-top: 4px;
     }
+
+    /* Clean Tab Bar */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid rgba(246, 241, 231, 0.14);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      border-color: rgba(230, 184, 92, 0.5);
+      color: var(--ivory);
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    /* Empty State Card */
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 40px 24px;
+      border-radius: 18px;
+      border: 1px dashed rgba(230, 184, 92, 0.3);
+      background: rgba(255, 255, 255, 0.02);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .empty-state strong {
+      display: block;
+      color: var(--gold);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    /* Academy Awards Section */
+    .academy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .award-card {
+      background: linear-gradient(165deg, rgba(230, 184, 92, 0.12), rgba(24, 19, 21, 0.92));
+      border: 1px solid rgba(230, 184, 92, 0.32);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .award-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .award-poster {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #1a1516;
+    }
+    .award-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.4s ease;
+    }
+    .award-card:hover .award-poster img { transform: scale(1.04); }
+    .award-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(14, 12, 13, 0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .award-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .award-year {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .award-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+    .award-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .yt-pill {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ivory);
+      background: rgba(204, 0, 0, 0.22);
+      border: 1px solid rgba(255, 92, 92, 0.45);
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .yt-pill:hover {
+      background: #cc0000;
+      border-color: #cc0000;
+      color: #fff;
+    }
+
+    /* Discography / Albums Section */
     .album-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -352,8 +491,7 @@
     }
     .album-year-badge {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 12px; left: 12px;
       background: rgba(14, 12, 13, 0.85);
       border: 1px solid var(--gold);
       color: var(--gold);
@@ -366,8 +504,7 @@
     }
     .album-yt-badge {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 12px; right: 12px;
       background: rgba(204, 0, 0, 0.9);
       color: #fff;
       font-size: 10px;
@@ -377,19 +514,9 @@
       border-radius: 999px;
       z-index: 2;
     }
-    .album-info {
-      padding: 16px;
-    }
-    .album-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ivory);
-      margin-bottom: 4px;
-    }
-    .album-meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .album-info { padding: 16px; }
+    .album-title { font-size: 16px; font-weight: 700; color: var(--ivory); margin-bottom: 4px; }
+    .album-meta { font-size: 12px; color: var(--muted); }
 
     /* Album Modal */
     .modal-backdrop {
@@ -425,8 +552,7 @@
       border-bottom: 1px solid rgba(246, 241, 231, 0.1);
     }
     .modal-head img {
-      width: 76px;
-      height: 76px;
+      width: 76px; height: 76px;
       border-radius: 12px;
       object-fit: cover;
       border: 1px solid rgba(230, 184, 92, 0.4);
@@ -438,8 +564,7 @@
       background: transparent;
       border: 1px solid rgba(246, 241, 231, 0.25);
       color: var(--ivory);
-      width: 36px;
-      height: 36px;
+      width: 36px; height: 36px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 18px;
@@ -474,13 +599,7 @@
       border-color: var(--gold);
     }
     .track-left { display: flex; align-items: center; gap: 14px; }
-    .track-num {
-      width: 24px;
-      font-size: 12px;
-      color: var(--gold);
-      font-weight: 700;
-      text-align: center;
-    }
+    .track-num { width: 24px; font-size: 12px; color: var(--gold); font-weight: 700; text-align: center; }
     .track-name { font-size: 14px; font-weight: 600; color: var(--ivory); }
     .track-play-hint { font-size: 12px; color: var(--muted); white-space: nowrap; }
 
@@ -499,12 +618,12 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .audio-meta { display: flex; align-items: center; gap: 14px; min-width: 220px; }
+    .audio-meta { display: flex; align-items: center; gap: 14px; min-width: 240px; }
     .audio-meta img {
-      width: 48px; height: 48px;
+      width: 50px; height: 50px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1px solid rgba(230, 184, 92, 0.35);
+      border: 1px solid rgba(230, 184, 92, 0.38);
     }
     .audio-center {
       flex: 1;
@@ -513,24 +632,9 @@
       flex-direction: column;
       gap: 6px;
     }
-    .audio-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .seek-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .seek-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
+    .audio-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .seek-row { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+    .seek-row input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; }
     .btn-gold {
       background: var(--gold);
       color: var(--ink);
@@ -556,7 +660,7 @@
       .stage { grid-template-columns: 1fr; text-align: center; padding: 24px 20px 36px; }
       .bio-copy, .bio-mm { margin-left: auto; margin-right: auto; }
       .nav { display: none; }
-      .albums-section { padding: 0 20px; }
+      .content-section { padding: 0 20px; }
       .topbar { padding: 14px 20px; }
       .audio-bar { padding: 10px 16px; }
     }
@@ -569,8 +673,8 @@
       <span>Htun Aeindra Bo</span>
     </a>
     <nav class="nav">
-      <a href="#albums">Albums</a>
-      <a href="https://youtube.com/@htunaeindraboofficialchannel?si=M0Xuh-EwaP-79lcs" target="_blank" rel="noopener">Music</a>
+      <a href="#albums">Music</a>
+      <a href="#awards">Cinema</a>
       <a href="https://youtube.com/@htunaeindrabovlogs?si=PNOwo7rCCIU02iGL" target="_blank" rel="noopener">Vlogs</a>
       <a href="https://www.tiktok.com/@htunaeindrabovlogs?_r=1&_t=ZS-9CKioifPTSm" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.facebook.com/share/1KJYCqBMxS/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
@@ -607,21 +711,21 @@
 
     <aside class="rail">
       <a class="tile tile-gold" href="#albums">
-        <span class="tile-code">01 / ALBUMS</span>
+        <span class="tile-code">01 / MUSIC</span>
         <span class="tile-name">Discography</span>
-        <span class="tile-meta">Play by release year ↓</span>
+        <span class="tile-meta">Solo · Duet · Group · Live ↓</span>
       </a>
 
-      <a class="tile tile-crimson" href="https://youtube.com/@htunaeindrabovlogs?si=PNOwo7rCCIU02iGL" target="_blank" rel="noopener">
-        <span class="tile-code">02 / VLOGS</span>
+      <a class="tile tile-crimson" href="#awards">
+        <span class="tile-code">02 / CINEMA</span>
+        <span class="tile-name">Academy &amp; Films</span>
+        <span class="tile-meta">3x Best Actress &amp; roles ↓</span>
+      </a>
+
+      <a class="tile tile-dark" href="https://youtube.com/@htunaeindrabovlogs?si=PNOwo7rCCIU02iGL" target="_blank" rel="noopener">
+        <span class="tile-code">03 / VLOGS</span>
         <span class="tile-name">Lifestyle Diaries</span>
         <span class="tile-meta">Backstage &amp; moments ↗</span>
-      </a>
-
-      <a class="tile tile-dark" href="https://www.tiktok.com/@htunaeindrabovlogs?_r=1&_t=ZS-9CKioifPTSm" target="_blank" rel="noopener">
-        <span class="tile-code">03 / TIKTOK</span>
-        <span class="tile-name">Short Clips</span>
-        <span class="tile-meta">Stage &amp; daily reels ↗</span>
       </a>
 
       <a class="tile tile-dark" href="https://www.instagram.com/htunaeindrabo?cnvx=aTk3MzczNzJ6NGU3" target="_blank" rel="noopener">
@@ -642,23 +746,45 @@
     </aside>
   </main>
 
-  <!-- Yearly Albums Showcase -->
-  <section class="albums-section" id="albums">
+  <!-- Music / Discography with Clean Tabs -->
+  <section class="content-section" id="albums">
     <div class="section-header">
       <div>
         <div class="eyebrow" style="margin-bottom:4px;">Discography</div>
         <h2 class="section-title">နှစ်အလိုက် သီချင်းအယ်လ်ဘမ်များ</h2>
-        <p class="section-sub">အယ်လ်ဘမ်ကာဗာပုံကို နှိပ်ပြီး ကြိုက်တဲ့သီချင်း ရွေးနားထောင်နိုင်ပါတယ်။</p>
+        <p class="section-sub">အမျိုးအစားကို ရွေးပြီး အယ်လ်ဘမ်ကာဗာပုံကို နှိပ်ကြည့်နိုင်ပါတယ်။</p>
+      </div>
+      <div class="tab-bar" id="musicTabs">
+        <button type="button" class="tab-btn active" data-cat="solo">တစ်ကိုယ်တော် Album</button>
+        <button type="button" class="tab-btn" data-cat="duet">Duet Album</button>
+        <button type="button" class="tab-btn" data-cat="group">အဖွဲ့ / စုံတွဲ</button>
+        <button type="button" class="tab-btn" data-cat="live">Live Show</button>
       </div>
     </div>
     <div class="album-grid" id="albumGrid"></div>
+  </section>
+
+  <!-- Cinema & Academy Awards with Clean Tabs -->
+  <section class="content-section" id="awards">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px;">Myanmar Motion Picture Academy Awards</div>
+        <h2 class="section-title">ရုပ်ရှင်နှင့် အကယ်ဒမီ မှတ်တမ်း</h2>
+        <p class="section-sub">အကယ်ဒမီ (၃) ဆုနှင့် အမှတ်တရ ဇာတ်ကားများကို ကြည့်ရှုနိုင်ပါတယ်။</p>
+      </div>
+      <div class="tab-bar" id="cinemaTabs">
+        <button type="button" class="tab-btn active" data-cinema="winners">အကယ်ဒမီ (၃) ဆု</button>
+        <button type="button" class="tab-btn" data-cinema="nominations">Nominations &amp; Roles</button>
+      </div>
+    </div>
+    <div class="academy-grid" id="cinemaGrid"></div>
   </section>
 
   <!-- Album Tracklist Modal -->
   <div class="modal-backdrop" id="albumModal" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
-        <img id="modalCover" src="./min-a-twet-pal.jpg" alt="Album Cover" />
+        <img id="modalCover" src="./makawchinlaenaypar.jpg" alt="Album Cover" />
         <div class="modal-head-info">
           <div class="modal-head-year" id="modalYear">1994</div>
           <div class="modal-head-title" id="modalTitle">မင်းအတွက်ပဲ</div>
@@ -669,13 +795,13 @@
     </div>
   </div>
 
-  <!-- Sticky Bottom Audio Player -->
+  <!-- Sticky Bottom Audio Bar (Default: 2026 Latest Single) -->
   <section class="audio-bar">
     <div class="audio-meta">
-      <img id="playerCover" src="./min-a-twet-pal.jpg" alt="Cover" />
+      <img id="playerCover" src="./makawchinlaenaypar.jpg" alt="မခေါ်ချင်လည်းနေပါ" />
       <div>
-        <strong id="trackLabel" style="font-size:14px;">မင်းလေးအနားကို</strong>
-        <div id="audioStatus" style="color:var(--muted); font-size:12px;">1994 · မင်းအတွက်ပဲ</div>
+        <strong id="trackLabel" style="font-size:14px;">မခေါ်ချင်လည်းနေပါ</strong>
+        <div id="audioStatus" style="color:var(--muted); font-size:12px;">2026 · Latest Single</div>
       </div>
     </div>
 
@@ -707,10 +833,21 @@
       langBtn.textContent = showingMm ? "မြန်မာလို ဖတ်ရန်" : "Read in English";
     });
 
-    // Album Data (1994 - 2004)
+    // ၂၀၂၆ နောက်ဆုံးထွက် သီချင်းသစ်များ (အသစ်ထွက်ရင် အပေါ်ဆုံးကနေ ဆက်ထည့်ပါ)
+    const latestSingles = [
+      {
+        year: 2026,
+        title: "မခေါ်ချင်လည်းနေပါ",
+        cover: "./makawchinlaenaypar.jpg",
+        file: "Ma Khaw Chin Lal Nay Par [Master]- မခေါ်ချင်လည်းနေပါ - ထွန်းအိန္ဒြာဗို , ဆိုတာ .mp3"
+      }
+    ];
+
+    // Albums Data (category: "solo" | "duet" | "group" | "live")
     const albums = [
       {
         year: 1994,
+        category: "solo",
         title: "မင်းအတွက်ပဲ",
         cover: "./min-a-twet-pal.jpg",
         tracks: [
@@ -733,6 +870,7 @@
       },
       {
         year: 1995,
+        category: "solo",
         title: "နားလည်သင့်ပြီ",
         cover: "./NarLaeThintPyi.jpg",
         tracks: [
@@ -753,6 +891,7 @@
       },
       {
         year: 1997,
+        category: "solo",
         title: "အိပ်မက်ညများ",
         cover: "./EaintMatNyaMyar.jpg",
         tracks: [
@@ -772,6 +911,7 @@
       },
       {
         year: 1998,
+        category: "solo",
         title: "ဆိုရင်",
         cover: "./SoYin.jpg",
         tracks: [
@@ -791,6 +931,7 @@
       },
       {
         year: 1998,
+        category: "solo",
         title: "ရည်းစားဦး",
         cover: "./YeeZarOo.jpg",
         tracks: [
@@ -810,6 +951,7 @@
       },
       {
         year: 1999,
+        category: "solo",
         title: "ဆန္ဒရှိတဲ့အဟောင်းများ",
         cover: "./SanDaShiDateHaungMyar.jpg",
         tracks: [
@@ -831,6 +973,7 @@
       },
       {
         year: 1999,
+        category: "solo",
         title: "၁၉၉၉",
         cover: "./1999.jpg",
         tracks: [
@@ -853,6 +996,7 @@
       },
       {
         year: 2000,
+        category: "solo",
         title: "နေရာလေးတစ်ခု",
         cover: "./nayyarlaytaku.jpg",
         tracks: [
@@ -872,6 +1016,7 @@
       },
       {
         year: 2001,
+        category: "solo",
         title: "နှစ်ယောက်မရှိဘူး",
         cover: "./2youtmashibu.jpg",
         tracks: [
@@ -891,6 +1036,7 @@
       },
       {
         year: 2002,
+        category: "solo",
         title: "တမ်းတနေဆဲ",
         cover: "./tantanaysal.jpg",
         tracks: [
@@ -911,6 +1057,7 @@
       },
       {
         year: 2004,
+        category: "live",
         title: "ဒိုင်ယာရီ ၁ နှင့် ၂ (Diary 1 & 2 Live Show)",
         cover: "",
         isYouTube: true,
@@ -921,7 +1068,41 @@
       }
     ];
 
+    // Cinema & Academy Data (category: "winners" | "nominations")
+    const cinemaItems = [
+      {
+        category: "winners",
+        badge: "★ Academy #1",
+        year: "1999 ခုနှစ်",
+        title: "နှောင်းတမြေ့မြေ့",
+        poster: "./Hnaung.jpg",
+        links: [{ label: "▶ Watch on YouTube ↗", url: "https://www.youtube.com/watch?v=2vXdw-5wGz0" }]
+      },
+      {
+        category: "winners",
+        badge: "★ Academy #2",
+        year: "2003 ခုနှစ်",
+        title: "အမေ့နို့ဖိုး",
+        poster: "./mom.jpg",
+        links: [
+          { label: "▶ Part 1 ↗", url: "https://www.youtube.com/watch?v=iKVinR97BHQ&t=5s" },
+          { label: "▶ Part 2 ↗", url: "https://www.youtube.com/watch?v=D40XmRaRZU0&t=2202s" },
+          { label: "▶ Part 3 ↗", url: "https://www.youtube.com/watch?v=nn6pp8DuuCI" },
+          { label: "▶ Part 4 ↗", url: "https://www.youtube.com/watch?v=V_VKfcXfB2E&t=2s" }
+        ]
+      },
+      {
+        category: "winners",
+        badge: "★ Academy #3",
+        year: "2009 ခုနှစ်",
+        title: "မိုးကုတ်စက်ဝိုင်းကိုကျော်လွန်၍",
+        poster: "./moegoat.jpg",
+        links: [{ label: "▶ Watch on YouTube ↗", url: "https://www.youtube.com/watch?v=aamRsX0zTBA" }]
+      }
+    ];
+
     const albumGrid = document.getElementById("albumGrid");
+    const cinemaGrid = document.getElementById("cinemaGrid");
     const modal = document.getElementById("albumModal");
     const modalCover = document.getElementById("modalCover");
     const modalYear = document.getElementById("modalYear");
@@ -940,7 +1121,7 @@
     const statusEl = document.getElementById("audioStatus");
     const playerCover = document.getElementById("playerCover");
 
-    let activeAlbumIndex = 0;
+    let activeAlbumIndex = null;
     let activeTrackIndex = 0;
 
     function formatTime(sec) {
@@ -950,36 +1131,106 @@
       return `${m}:${s < 10 ? "0" : ""}${s}`;
     }
 
-    // Render Album Cards
-    albums.forEach((album, idx) => {
-      const card = document.createElement("div");
-      card.className = "album-card";
-      const coverHtml = album.cover
-        ? `<img src="${album.cover}" alt="${album.title}" />`
-        : `<div class="album-cover-placeholder">DIARY 1 &amp; 2<span>LIVE SHOW · YOUTUBE</span></div>`;
-      const ytBadge = album.isYouTube ? `<span class="album-yt-badge">YOUTUBE</span>` : "";
-      const metaText = album.isYouTube
-        ? `${album.tracks.length} Videos · Watch on YouTube`
-        : `${album.tracks.length} Tracks · Click to listen`;
+    // Render Music by Tab Category
+    function renderAlbums(category) {
+      albumGrid.innerHTML = "";
+      const filtered = albums
+        .map((a, originalIndex) => ({ ...a, originalIndex }))
+        .filter((a) => a.category === category);
 
-      card.innerHTML = `
-        <div class="album-cover-wrap">
-          ${coverHtml}
-          <span class="album-year-badge">${album.year}</span>
-          ${ytBadge}
-        </div>
-        <div class="album-info">
-          <div class="album-title">${album.title}</div>
-          <div class="album-meta">${metaText}</div>
-        </div>
-      `;
-      card.addEventListener("click", () => openAlbumModal(idx));
-      albumGrid.appendChild(card);
+      if (!filtered.length) {
+        albumGrid.innerHTML = `
+          <div class="empty-state">
+            <strong>မကြာမီ ထပ်ဖြည့်ပါမည်</strong>
+            ဒီကဏ္ဍအတွက် အယ်လ်ဘမ်စာရင်းနှင့် ကာဗာပုံများကို မကြာမီ ထည့်သွင်းပေးပါမည်။
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((album) => {
+        const card = document.createElement("div");
+        card.className = "album-card";
+        const coverHtml = album.cover
+          ? `<img src="${album.cover}" alt="${album.title}" />`
+          : `<div class="album-cover-placeholder">DIARY 1 &amp; 2<span>LIVE SHOW · YOUTUBE</span></div>`;
+        const ytBadge = album.isYouTube ? `<span class="album-yt-badge">YOUTUBE</span>` : "";
+        const metaText = album.isYouTube
+          ? `${album.tracks.length} Videos · Watch on YouTube`
+          : `${album.tracks.length} Tracks · Click to view`;
+
+        card.innerHTML = `
+          <div class="album-cover-wrap">
+            ${coverHtml}
+            <span class="album-year-badge">${album.year}</span>
+            ${ytBadge}
+          </div>
+          <div class="album-info">
+            <div class="album-title">${album.title}</div>
+            <div class="album-meta">${metaText}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => openAlbumModal(album.originalIndex));
+        albumGrid.appendChild(card);
+      });
+    }
+
+    // Render Cinema by Tab Category
+    function renderCinema(category) {
+      cinemaGrid.innerHTML = "";
+      const filtered = cinemaItems.filter((item) => item.category === category);
+
+      if (!filtered.length) {
+        cinemaGrid.innerHTML = `
+          <div class="empty-state">
+            <strong>Nominations &amp; Unforgettable Roles</strong>
+            အကယ်ဒမီစာရင်းဝင်ခဲ့တဲ့ ဇာတ်ကားများနှင့် ပရိသတ်ရင်ထဲစွဲကျန်ခဲ့သော ဇာတ်ရုပ်များကို မကြာမီ ထည့်သွင်းပေးပါမည်။
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "award-card";
+        const linksHtml = item.links
+          .map((l) => `<a class="yt-pill" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
+          .join("");
+        card.innerHTML = `
+          <div class="award-poster">
+            <img src="${item.poster}" alt="${item.title}" />
+            <span class="award-badge">${item.badge}</span>
+          </div>
+          <div class="award-body">
+            <div class="award-year">${item.year}</div>
+            <h3 class="award-title">${item.title}</h3>
+            <div class="award-links">${linksHtml}</div>
+          </div>
+        `;
+        cinemaGrid.appendChild(card);
+      });
+    }
+
+    // Tab Click Handlers
+    document.querySelectorAll("#musicTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#musicTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAlbums(btn.dataset.cat);
+      });
+    });
+
+    document.querySelectorAll("#cinemaTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cinemaTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCinema(btn.dataset.cinema);
+      });
     });
 
     function openAlbumModal(albumIdx) {
       const album = albums[albumIdx];
-      modalCover.src = album.cover || "./HDDB.webp";
+      modalCover.src = album.cover || "./makawchinlaenaypar.jpg";
       modalYear.textContent = album.year;
       modalTitle.textContent = album.title;
       trackListEl.innerHTML = "";
@@ -1026,7 +1277,7 @@
       activeAlbumIndex = albumIdx;
       activeTrackIndex = trackIdx;
 
-      playerCover.src = album.cover || "./HDDB.webp";
+      playerCover.src = album.cover || "./makawchinlaenaypar.jpg";
       trackLabel.textContent = track.title;
       statusEl.textContent = `${album.year} · ${album.title}`;
       audio.src = "./" + encodeURIComponent(track.file);
@@ -1034,7 +1285,7 @@
       audio.play().then(() => {
         playBtn.textContent = "❚❚ Pause";
       }).catch(() => {
-        statusEl.textContent = "ဖိုင်ရှာမတွေ့ပါ — GitHub repo root မှာ MP3 ဖိုင်နာမည် စစ်ပါ။";
+        statusEl.textContent = "MP3 ဖိုင် မတင်ရသေးပါ (သို့) ဖိုင်နာမည် စစ်ပါ။";
       });
 
       if (modal.classList.contains("open")) {
@@ -1049,12 +1300,13 @@
 
     // Player Controls
     playBtn.addEventListener("click", () => {
-      if (!audio.src) {
-        playTrack(0, 0);
-        return;
-      }
+      if (!audio.src) return;
       if (audio.paused) {
-        audio.play().then(() => { playBtn.textContent = "❚❚ Pause"; });
+        audio.play().then(() => {
+          playBtn.textContent = "❚❚ Pause";
+        }).catch(() => {
+          statusEl.textContent = "MP3 ဖိုင် မတင်ရသေးပါ (သို့) ဖိုင်နာမည် စစ်ပါ။";
+        });
       } else {
         audio.pause();
         playBtn.textContent = "▶ Play";
@@ -1062,18 +1314,21 @@
     });
 
     prevBtn.addEventListener("click", () => {
+      if (activeAlbumIndex === null) return;
       const tracks = albums[activeAlbumIndex].tracks;
       const prevIdx = (activeTrackIndex - 1 + tracks.length) % tracks.length;
       playTrack(activeAlbumIndex, prevIdx);
     });
 
     nextBtn.addEventListener("click", () => {
+      if (activeAlbumIndex === null) return;
       const tracks = albums[activeAlbumIndex].tracks;
       const nextIdx = (activeTrackIndex + 1) % tracks.length;
       playTrack(activeAlbumIndex, nextIdx);
     });
 
     audio.addEventListener("ended", () => {
+      if (activeAlbumIndex === null) return;
       const tracks = albums[activeAlbumIndex].tracks;
       const nextIdx = (activeTrackIndex + 1) % tracks.length;
       playTrack(activeAlbumIndex, nextIdx);
@@ -1093,10 +1348,16 @@
       }
     });
 
-    // Initialize first track metadata
-    trackLabel.textContent = albums[0].tracks[0].title;
-    statusEl.textContent = `${albums[0].year} · ${albums[0].title}`;
-    audio.src = "./" + encodeURIComponent(albums[0].tracks[0].file);
+    // Initial Renders
+    renderAlbums("solo");
+    renderCinema("winners");
+
+    // Initialize Audio Bar with 2026 Latest Single
+    const currentSingle = latestSingles[0];
+    playerCover.src = currentSingle.cover;
+    trackLabel.textContent = currentSingle.title;
+    statusEl.textContent = `${currentSingle.year} · Latest Single`;
+    audio.src = "./" + encodeURIComponent(currentSingle.file);
   </script>
 </body>
 </html>
