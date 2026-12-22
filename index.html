@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>htunaeindrabolifestylevlogs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-top: #151314;
@@ -23,8 +26,9 @@
       position: relative;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
       color: var(--ivory);
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
+      padding-bottom: 110px;
     }
 
     body::before {
@@ -136,7 +140,7 @@
       line-height: 1.78;
       max-width: 390px;
     }
-    .bio-mm { color: rgba(246, 241, 231, 0.88); font-size: 13px; }
+    .bio-mm { color: rgba(246, 241, 231, 0.88); font-size: 13.5px; }
     .bio-toggle {
       margin-top: 14px;
       background: transparent;
@@ -150,7 +154,7 @@
       cursor: pointer;
     }
 
-    /* Frameless Cutout Portrait with Soft Bottom Blur/Fade */
+    /* Frameless Cutout Portrait */
     .portrait-wrap {
       position: relative;
       display: flex;
@@ -175,7 +179,6 @@
       overflow: hidden;
       background: transparent;
       border: none;
-      box-shadow: none;
       -webkit-mask-image:
         linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.65) 82%, transparent 100%),
         radial-gradient(ellipse 88% 92% at 50% 45%, #000 68%, transparent 100%);
@@ -195,9 +198,7 @@
     }
     .portrait-bottom-blur {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       height: 30%;
       pointer-events: none;
       backdrop-filter: blur(10px);
@@ -269,52 +270,256 @@
     }
     .icons a:hover { background: var(--gold); color: var(--ink); }
 
-    /* Audio Bar */
-    .audio-bar {
+    /* Discography / Albums Section */
+    .albums-section {
       max-width: 1340px;
-      margin: 0 auto 48px;
-      padding: 18px 26px;
-      border-radius: 20px;
+      margin: 16px auto 40px;
+      padding: 0 40px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(230, 184, 92, 0.18);
+      padding-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .album-card {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(230, 184, 92, 0.22);
+      border: 1px solid rgba(246, 241, 231, 0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .album-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+    .album-cover-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #1b1718;
+    }
+    .album-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .album-card:hover .album-cover-wrap img {
+      transform: scale(1.05);
+    }
+    .album-year-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(14, 12, 13, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .album-info {
+      padding: 16px;
+    }
+    .album-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+    .album-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Album Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 9, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      background: #191516;
+      border: 1px solid rgba(230, 184, 92, 0.35);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .modal-head {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(143, 29, 44, 0.35), rgba(25, 21, 22, 0.95));
+      border-bottom: 1px solid rgba(246, 241, 231, 0.1);
+    }
+    .modal-head img {
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(230, 184, 92, 0.4);
+    }
+    .modal-head-info { flex: 1; }
+    .modal-head-year { font-size: 11px; color: var(--gold); font-weight: 800; letter-spacing: 0.18em; }
+    .modal-head-title { font-size: 22px; font-weight: 800; margin-top: 2px; }
+    .modal-close {
+      background: transparent;
+      border: 1px solid rgba(246, 241, 231, 0.25);
+      color: var(--ivory);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+    .track-list {
+      padding: 12px 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .track-row:hover {
+      background: rgba(230, 184, 92, 0.1);
+      border-color: rgba(230, 184, 92, 0.3);
+    }
+    .track-row.active {
+      background: rgba(230, 184, 92, 0.18);
+      border-color: var(--gold);
+    }
+    .track-left { display: flex; align-items: center; gap: 14px; }
+    .track-num {
+      width: 24px;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      text-align: center;
+    }
+    .track-name { font-size: 14px; font-weight: 600; color: var(--ivory); }
+    .track-play-hint { font-size: 12px; color: var(--muted); }
+
+    /* Sticky Bottom Audio Bar */
+    .audio-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 50;
+      background: rgba(16, 13, 14, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(230, 184, 92, 0.28);
+      padding: 12px 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .audio-meta { display: flex; align-items: center; gap: 14px; }
+    .audio-meta { display: flex; align-items: center; gap: 14px; min-width: 220px; }
     .audio-meta img {
-      width: 52px; height: 52px;
-      border-radius: 12px;
+      width: 48px; height: 48px;
+      border-radius: 10px;
       object-fit: cover;
-      object-position: top center;
       border: 1px solid rgba(230, 184, 92, 0.35);
     }
-    .audio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .audio-center {
+      flex: 1;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .seek-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
     .btn-gold {
       background: var(--gold);
       color: var(--ink);
       border: none;
       border-radius: 999px;
-      padding: 10px 20px;
+      padding: 8px 18px;
       font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-ghost {
-      background: transparent;
-      color: var(--ivory);
-      border: 1px solid rgba(230, 184, 92, 0.45);
-      border-radius: 999px;
-      padding: 9px 16px;
       font-size: 12px;
       cursor: pointer;
     }
+    .btn-icon {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid rgba(230, 184, 92, 0.4);
+      border-radius: 999px;
+      width: 34px; height: 34px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn-icon:hover { border-color: var(--gold); color: var(--gold); }
 
     @media (max-width: 1040px) {
-      .stage { grid-template-columns: 1fr; text-align: center; }
+      .stage { grid-template-columns: 1fr; text-align: center; padding: 24px 20px 36px; }
       .bio-copy, .bio-mm { margin-left: auto; margin-right: auto; }
       .nav { display: none; }
+      .albums-section { padding: 0 20px; }
+      .topbar { padding: 14px 20px; }
+      .audio-bar { padding: 10px 16px; }
     }
   </style>
 </head>
@@ -325,6 +530,7 @@
       <span>Htun Aeindra Bo</span>
     </a>
     <nav class="nav">
+      <a href="#albums">Albums</a>
       <a href="https://youtube.com/@htunaeindraboofficialchannel?si=M0Xuh-EwaP-79lcs" target="_blank" rel="noopener">Music</a>
       <a href="https://youtube.com/@htunaeindrabovlogs?si=PNOwo7rCCIU02iGL" target="_blank" rel="noopener">Vlogs</a>
       <a href="https://www.tiktok.com/@htunaeindrabovlogs?_r=1&_t=ZS-9CKioifPTSm" target="_blank" rel="noopener">TikTok</a>
@@ -361,10 +567,10 @@
     </section>
 
     <aside class="rail">
-      <a class="tile tile-gold" href="https://youtube.com/@htunaeindraboofficialchannel?si=M0Xuh-EwaP-79lcs" target="_blank" rel="noopener">
-        <span class="tile-code">01 / MUSIC</span>
-        <span class="tile-name">Official Audio</span>
-        <span class="tile-meta">6x City FM honor legacy ↗</span>
+      <a class="tile tile-gold" href="#albums">
+        <span class="tile-code">01 / ALBUMS</span>
+        <span class="tile-name">Discography</span>
+        <span class="tile-meta">Play by release year ↓</span>
       </a>
 
       <a class="tile tile-crimson" href="https://youtube.com/@htunaeindrabovlogs?si=PNOwo7rCCIU02iGL" target="_blank" rel="noopener">
@@ -397,25 +603,61 @@
     </aside>
   </main>
 
-  <section class="audio-bar">
-    <div class="audio-meta">
-      <img src="./HDDB.webp" alt="HDDB Cover" />
+  <!-- Yearly Albums Showcase -->
+  <section class="albums-section" id="albums">
+    <div class="section-header">
       <div>
-        <strong id="trackLabel">မခေါ်ချင်လည်းနေပါ (.MP3)</strong>
-        <div id="audioStatus" style="color:var(--muted); font-size:12px;">
-          Ready to play from repo root.
-        </div>
+        <div class="eyebrow" style="margin-bottom:4px;">Discography</div>
+        <h2 class="section-title">နှစ်အလိုက် သီချင်းအယ်လ်ဘမ်များ</h2>
+        <p class="section-sub">အယ်လ်ဘမ်ကာဗာပုံကို နှိပ်ပြီး ကြိုက်တဲ့သီချင်း ရွေးနားထောင်နိုင်ပါတယ်။</p>
       </div>
     </div>
-    <div class="audio-actions">
-      <button type="button" class="btn-gold" id="playBtn">▶ Play</button>
-      <label class="btn-ghost" for="wavPicker">Pick .WAV / .MP3</label>
-      <input id="wavPicker" type="file" accept="audio/*" style="display:none;" />
+    <div class="album-grid" id="albumGrid"></div>
+  </section>
+
+  <!-- Album Tracklist Modal -->
+  <div class="modal-backdrop" id="albumModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <img id="modalCover" src="./min-a-twet-pal.jpg" alt="Album Cover" />
+        <div class="modal-head-info">
+          <div class="modal-head-year" id="modalYear">1994</div>
+          <div class="modal-head-title" id="modalTitle">မင်းအတွက်ပဲ</div>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="track-list" id="trackList"></div>
     </div>
+  </div>
+
+  <!-- Sticky Bottom Audio Player -->
+  <section class="audio-bar">
+    <div class="audio-meta">
+      <img id="playerCover" src="./min-a-twet-pal.jpg" alt="Cover" />
+      <div>
+        <strong id="trackLabel" style="font-size:14px;">မင်းလေးအနားကို</strong>
+        <div id="audioStatus" style="color:var(--muted); font-size:12px;">1994 · မင်းအတွက်ပဲ</div>
+      </div>
+    </div>
+
+    <div class="audio-center">
+      <div class="audio-controls">
+        <button type="button" class="btn-icon" id="prevBtn" title="Previous">◀</button>
+        <button type="button" class="btn-gold" id="playBtn">▶ Play</button>
+        <button type="button" class="btn-icon" id="nextBtn" title="Next">▶</button>
+      </div>
+      <div class="seek-row">
+        <span id="curTime">0:00</span>
+        <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" />
+        <span id="durTime">0:00</span>
+      </div>
+    </div>
+
     <audio id="audio" preload="metadata"></audio>
   </section>
 
   <script>
+    // Bio language toggle
     const langBtn = document.getElementById("langBtn");
     const bioEn = document.getElementById("bioEn");
     const bioMm = document.getElementById("bioMm");
@@ -426,62 +668,181 @@
       langBtn.textContent = showingMm ? "မြန်မာလို ဖတ်ရန်" : "Read in English";
     });
 
+    // Album Data (နောက်ထပ် Album တွေ ထပ်ထည့်ချင်ရင် ဒီ array ထဲမှာ ဆက်ထည့်ရုံပါပဲ)
+    const albums = [
+      {
+        year: 1994,
+        title: "မင်းအတွက်ပဲ",
+        cover: "./min-a-twet-pal.jpg",
+        tracks: [
+          { title: "မင်းလေးအနားကို", file: "01.မင်းလေးအနားကို.mp3" },
+          { title: "မင်းအတွက်ပဲ", file: "02.မင်းအတွက်ပဲ.mp3" },
+          { title: "ကိုယ်အသက်ရှင်နေတာမင်းကြောင့်", file: "03.ကိုယ်အသက်ရှင်နေတာမင်းကြောင့်.mp3" },
+          { title: "အကြင်နာအိပ်မက် မက်နေတယ်", file: "04.အကြင်နာအိပ်မက် မက်နေတယ်.mp3" },
+          { title: "မုန်းမလား", file: "05.မုန်းမလား.mp3" },
+          { title: "မိုးလေးဖွဲတုန်း (+ မျိုးကျော့မြိုင်)", file: "06.မိုးလေးဖွဲတုန်း (+ မျိုးကျော့မြိုင်).mp3" },
+          { title: "စိုးထိတ်အချစ်", file: "07.စိုးထိတ်အချစ်.mp3" },
+          { title: "ကိုယ့်အိပ်မက်ကို ခိုးယူသလား", file: "08.ကိုယ့်အိပ်မက်ကို ခိုးယူသလား.mp3" },
+          { title: "ဘယ်လိုမေ့ရမလဲ", file: "09.ဘယ်လိုမေ့ရမလဲ.mp3" },
+          { title: "အပြောင်းအလဲ သုံးနိုင်တယ်", file: "10.အပြောင်းအလဲ သုံးနိုင်တယ်.mp3" },
+          { title: "ညာနေပါဦးနော်", file: "11.ညာနေပါဦးနော်.mp3" },
+          { title: "သတ္တိတွေကိုယ့်မှာ မရှိတော့ဘူး", file: "12.သတ္တိတွေကိုယ့်မှာ မရှိတော့ဘူး.mp3" },
+          { title: "ဘယ်သူမှသူ့လောက်ကိုမချစ်ဘူး", file: "13.ဘယ်သူမှသူ့လောက်ကိုမချစ်ဘူး.mp3" },
+          { title: "ထပ်ဆင့်ဒဏ်ရာ", file: "14.ထပ်ဆင့်ဒဏ်ရာ.mp3" },
+          { title: "အချစ်ဆိုတာ", file: "15.အချစ်ဆိုတာ.mp3" }
+        ]
+      }
+    ];
+
+    const albumGrid = document.getElementById("albumGrid");
+    const modal = document.getElementById("albumModal");
+    const modalCover = document.getElementById("modalCover");
+    const modalYear = document.getElementById("modalYear");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalClose = document.getElementById("modalClose");
+    const trackListEl = document.getElementById("trackList");
+
     const audio = document.getElementById("audio");
     const playBtn = document.getElementById("playBtn");
-    const statusEl = document.getElementById("audioStatus");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const seekBar = document.getElementById("seekBar");
+    const curTime = document.getElementById("curTime");
+    const durTime = document.getElementById("durTime");
     const trackLabel = document.getElementById("trackLabel");
-    const wavPicker = document.getElementById("wavPicker");
+    const statusEl = document.getElementById("audioStatus");
+    const playerCover = document.getElementById("playerCover");
 
-    const audioCandidates = [
-      "./sample-music.mp3",
-      "./" + encodeURIComponent("Ma Khaw Chin Lal Nay Par [Master]- မခေါ်ချင်လည်းနေပါ - ထွန်းအိန္ဒြာဗို , ဆိုတာ .mp3")
-    ];
-    let candidateIdx = 0;
+    let activeAlbumIndex = 0;
+    let activeTrackIndex = 0;
 
-    function loadCandidate(idx) {
-      if (idx >= audioCandidates.length) {
-        statusEl.textContent = "MP3 not found — upload sample-music.mp3 to repo root or pick a local file.";
-        return;
-      }
-      audio.src = audioCandidates[idx];
-      audio.load();
+    function formatTime(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
     }
 
-    audio.addEventListener("error", () => {
-      candidateIdx += 1;
-      loadCandidate(candidateIdx);
+    // Render Album Cards
+    albums.forEach((album, idx) => {
+      const card = document.createElement("div");
+      card.className = "album-card";
+      card.innerHTML = `
+        <div class="album-cover-wrap">
+          <img src="${album.cover}" alt="${album.title}" />
+          <span class="album-year-badge">${album.year}</span>
+        </div>
+        <div class="album-info">
+          <div class="album-title">${album.title}</div>
+          <div class="album-meta">${album.tracks.length} Tracks · Click to listen</div>
+        </div>
+      `;
+      card.addEventListener("click", () => openAlbumModal(idx));
+      albumGrid.appendChild(card);
     });
 
-    loadCandidate(0);
+    function openAlbumModal(albumIdx) {
+      const album = albums[albumIdx];
+      modalCover.src = album.cover;
+      modalYear.textContent = album.year;
+      modalTitle.textContent = album.title;
+      trackListEl.innerHTML = "";
 
+      album.tracks.forEach((track, tIdx) => {
+        const row = document.createElement("div");
+        const isCurrent = albumIdx === activeAlbumIndex && tIdx === activeTrackIndex;
+        row.className = "track-row" + (isCurrent ? " active" : "");
+        row.innerHTML = `
+          <div class="track-left">
+            <span class="track-num">${String(tIdx + 1).padStart(2, "0")}</span>
+            <span class="track-name">${track.title}</span>
+          </div>
+          <span class="track-play-hint">${isCurrent && !audio.paused ? "Playing" : "▶ Play"}</span>
+        `;
+        row.addEventListener("click", () => playTrack(albumIdx, tIdx));
+        trackListEl.appendChild(row);
+      });
+
+      modal.classList.add("open");
+    }
+
+    function playTrack(albumIdx, trackIdx) {
+      activeAlbumIndex = albumIdx;
+      activeTrackIndex = trackIdx;
+      const album = albums[albumIdx];
+      const track = album.tracks[trackIdx];
+
+      playerCover.src = album.cover;
+      trackLabel.textContent = track.title;
+      statusEl.textContent = `${album.year} · ${album.title}`;
+      audio.src = "./" + encodeURIComponent(track.file);
+      audio.load();
+      audio.play().then(() => {
+        playBtn.textContent = "❚❚ Pause";
+      }).catch(() => {
+        statusEl.textContent = "ဖိုင်ရှာမတွေ့ပါ — GitHub repo root မှာ MP3 ဖိုင်နာမည် စစ်ပါ။";
+      });
+
+      if (modal.classList.contains("open")) {
+        openAlbumModal(albumIdx);
+      }
+    }
+
+    modalClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Player Controls
     playBtn.addEventListener("click", () => {
-      if (!audio.src) return;
+      if (!audio.src) {
+        playTrack(0, 0);
+        return;
+      }
       if (audio.paused) {
-        audio.play().then(() => {
-          playBtn.textContent = "❚❚ Pause";
-          statusEl.textContent = "Playing audio...";
-        }).catch(() => {
-          statusEl.textContent = "Could not play MP3 — check file name in repo or pick a file.";
-        });
+        audio.play().then(() => { playBtn.textContent = "❚❚ Pause"; });
       } else {
         audio.pause();
         playBtn.textContent = "▶ Play";
-        statusEl.textContent = "Paused.";
       }
     });
 
-    wavPicker.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      audio.src = URL.createObjectURL(file);
-      trackLabel.textContent = file.name;
-      audio.play().then(() => {
-        playBtn.textContent = "❚❚ Pause";
-        statusEl.textContent = "Playing selected local file.";
-      }).catch(() => {
-        statusEl.textContent = "Unsupported audio codec in this browser.";
-      });
+    prevBtn.addEventListener("click", () => {
+      const tracks = albums[activeAlbumIndex].tracks;
+      const prevIdx = (activeTrackIndex - 1 + tracks.length) % tracks.length;
+      playTrack(activeAlbumIndex, prevIdx);
     });
+
+    nextBtn.addEventListener("click", () => {
+      const tracks = albums[activeAlbumIndex].tracks;
+      const nextIdx = (activeTrackIndex + 1) % tracks.length;
+      playTrack(activeAlbumIndex, nextIdx);
+    });
+
+    audio.addEventListener("ended", () => {
+      const tracks = albums[activeAlbumIndex].tracks;
+      const nextIdx = (activeTrackIndex + 1) % tracks.length;
+      playTrack(activeAlbumIndex, nextIdx);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+        curTime.textContent = formatTime(audio.currentTime);
+        durTime.textContent = formatTime(audio.duration);
+      }
+    });
+
+    seekBar.addEventListener("input", () => {
+      if (audio.duration) {
+        audio.currentTime = (seekBar.value / 100) * audio.duration;
+      }
+    });
+
+    // Initialize first track metadata
+    trackLabel.textContent = albums[0].tracks[0].title;
+    statusEl.textContent = `${albums[0].year} · ${albums[0].title}`;
+    audio.src = "./" + encodeURIComponent(albums[0].tracks[0].file);
   </script>
 </body>
 </html>
